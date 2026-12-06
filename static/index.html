@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RateShift</title>
+  <meta name="description" content="Convert currencies, follow rates and keep a history of your conversions.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/favicon.png">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="content">
+    <header>
+      <div class="title"><img src="/static/logo.png" alt="RateShift" width="88" height="76"><h1>What’s your money worth today?</h1></div>
+      <form id="search-form" role="search">
+        <input id="search" list="codes" placeholder="Search a currency, e.g. JPY" aria-label="Search a currency">
+        <datalist id="codes"></datalist>
+        <button>Show</button>
+      </form>
+    </header>
+
+    <section id="cards" aria-label="Quick rates"></section>
+
+    <section class="panel" id="converter">
+      <h2>Convert</h2>
+      <form id="form" autocomplete="off">
+        <div class="field"><label for="amount">Amount</label><input id="amount" inputmode="decimal" value="100" maxlength="24"><select id="from" aria-label="From currency"></select></div>
+        <button type="button" id="swap" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+        <div class="field"><label for="to">Converted to</label><output id="result">…</output><select id="to" aria-label="To currency"></select></div>
+        <p id="rate" aria-live="polite">Loading rates…</p>
+        <div class="actions">
+          <button class="primary">Convert and record</button>
+          <button type="button" id="save">Save this pair</button>
+          <button type="button" id="copy">Copy result</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="chart-panel">
+      <div class="head"><h2 id="chart-title">Rate history</h2><div id="ranges" class="tabs" role="group" aria-label="Time range"></div></div>
+      <div class="head"><p id="change"></p><label class="compare">Compare with <select id="compare"></select></label></div>
+      <div id="legend"></div>
+      <div id="chart"><p class="empty">Loading…</p></div>
+      <details id="table-wrap"><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Rate</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+    </section>
+
+    <section class="panel" id="history-panel">
+      <div class="head">
+        <h2>Conversion history</h2>
+        <div class="tabs" id="filters" role="group" aria-label="Show conversions from"></div>
+      </div>
+      <div class="scroll wide"><table><thead><tr><th>Currencies</th><th>Amount</th><th>Exchange rate</th><th>Total</th><th>When</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="log"></tbody></table></div>
+      <p id="log-empty" class="empty"></p>
+      <div class="actions"><button id="export">Download as CSV</button><button id="clear">Clear history</button></div>
+    </section>
+
+    <section class="panel" id="others">
+      <h2 id="overview-title">In other currencies</h2>
+      <ul id="overview"></ul>
+    </section>
+  </div>
+
+  <aside>
+    <section class="panel">
+      <div class="head"><button id="prev" class="round" aria-label="Earlier week">‹</button><h2 id="month">Rate by date</h2><button id="next" class="round" aria-label="Later week">›</button></div>
+      <div id="days"></div>
+      <p id="day-rate" aria-live="polite">Pick a day to see its rate.</p>
+    </section>
+    <section class="panel">
+      <h2>Saved pairs</h2>
+      <ul id="saved"></ul>
+    </section>
+    <section class="panel" id="watch-panel">
+      <h2>Rate watch</h2>
+      <p class="note">Watches the pair in the converter. Checked while this page is open.</p>
+      <form id="watch-form">
+        <select id="direction" aria-label="Alert when the rate is"><option value="above">At or above</option><option value="below">At or below</option></select>
+        <input id="target" inputmode="decimal" placeholder="Target rate" aria-label="Target rate">
+        <button class="primary">Add watch</button>
+      </form>
+      <p id="watch-error" role="alert"></p>
+      <ul id="watches"></ul>
+    </section>
+  </aside>
+
+  <footer>
+    <p><a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>. History from <a href="https://frankfurter.dev">Frankfurter</a>, so it can differ slightly.</p>
+    <p>Reference rates for information only; no money is moved. Your history, saved pairs and watches stay in this browser.</p>
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
